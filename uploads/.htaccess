@@ -1,0 +1,9 @@
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+
+AddType application/octet-stream .pdf .doc .docx .txt
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.html
+</IfModule>

@@ -1,0 +1,219 @@
+[26-Feb-2026 17:24:32 Europe/Berlin] PHP Warning:  Constant PASSWORD_MIN_LENGTH already defined in C:\xampp\htdocs\koudjou-platform\api\auth\register.php on line 21
+[26-Feb-2026 17:24:32 Europe/Berlin] New user registered: test@example.com from IP: ::1
+[26-Feb-2026 17:24:32 Europe/Berlin] Fatal Error: Constant PASSWORD_MIN_LENGTH already defined
+[26-Feb-2026 21:58:08 Europe/Berlin] New user registered: testuser1772139487@example.com from IP: ::1
+[26-Feb-2026 21:58:24 Europe/Berlin] New user registered: nyapson237@gmail.com from IP: ::1
+[26-Feb-2026 21:59:32 Europe/Berlin] API Error [2]: session_set_cookie_params(): Session cookie parameters cannot be changed when a session is active in C:\xampp\htdocs\koudjou-platform\api\auth\login.php on line 95
+[26-Feb-2026 22:06:18 Europe/Berlin] Successful login for user: testuser1772139487@example.com (ID: 4)
+[26-Feb-2026 22:32:16 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 2)
+[26-Feb-2026 22:33:08 Europe/Berlin] Failed login attempt for email: nyapson237@gmail.com from IP: ::1
+[26-Feb-2026 22:33:59 Europe/Berlin] New user registered: tarshi237@gmail.com from IP: ::1
+[26-Feb-2026 22:35:45 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 2)
+[26-Feb-2026 22:44:36 Europe/Berlin] Successful login for user: testadmin@koudjou.local (ID: 7)
+[26-Feb-2026 22:55:28 Europe/Berlin] Successful login for user: testadmin@koudjou.local (ID: 7)
+[26-Feb-2026 22:56:04 Europe/Berlin] Successful login for user: testadmin@koudjou.local (ID: 7)
+[27-Feb-2026 01:38:35 Europe/Berlin] Successful login for user: tarshi237@gmail.com (ID: 6)
+[27-Feb-2026 01:39:18 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 2)
+[27-Feb-2026 09:21:46 Europe/Berlin] Failed login attempt for email: customer@example.com from IP: ::1
+[27-Feb-2026 09:22:40 Europe/Berlin] Failed login attempt for email: tarshi@example.com from IP: ::1
+[27-Feb-2026 09:25:55 Europe/Berlin] Failed login attempt for email: admin@koudjou.local from IP: ::1
+[27-Feb-2026 09:26:12 Europe/Berlin] Failed login attempt for email: admin@koudjou.local from IP: ::1
+[27-Feb-2026 09:26:31 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 2)
+[27-Feb-2026 09:41:22 Europe/Berlin] Failed login attempt for email: tarshi@example.com from IP: ::1
+[27-Feb-2026 09:41:32 Europe/Berlin] Failed login attempt for email: tarshi@example.com from IP: ::1
+[27-Feb-2026 09:42:07 Europe/Berlin] Failed login attempt for email: john.doe@example.com from IP: ::1
+[27-Feb-2026 09:42:19 Europe/Berlin] Failed login attempt for email: john.doe@example.com from IP: ::1
+[27-Feb-2026 09:45:47 Europe/Berlin] Failed login attempt for email: john.doe@example.com from IP: ::1
+[04-Mar-2026 12:07:58 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:07:58 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:07:58 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 59
+[04-Mar-2026 12:07:58 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown
+[04-Mar-2026 12:08:01 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:01 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:01 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 59
+[04-Mar-2026 12:08:01 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown
+[04-Mar-2026 12:08:09 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:09 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:10 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 59
+[04-Mar-2026 12:08:10 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown
+[04-Mar-2026 12:08:26 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:26 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 12:08:27 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 59
+[04-Mar-2026 12:08:27 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function insertData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:59
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\register.php(164): registerUser(Array)
+#1 {main}
+  thrown
+[04-Mar-2026 12:10:59 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 12:10:59 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function updateData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:106
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\login.php(89): loginUser('tarshi237@gmail...', 'Tarshi237@')
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 106
+[04-Mar-2026 12:10:59 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function updateData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:106
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\login.php(89): loginUser('tarshi237@gmail...', 'Tarshi237@')
+#1 {main}
+  thrown
+[04-Mar-2026 12:11:05 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 12:11:06 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function updateData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:106
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\login.php(89): loginUser('tarshi237@gmail...', 'Tarshi237@')
+#1 {main}
+  thrown in C:\xampp\htdocs\koudjou-platform\functions\auth.php on line 106
+[04-Mar-2026 12:11:06 Europe/Berlin] Fatal Error: Uncaught Error: Call to undefined function updateData() in C:\xampp\htdocs\koudjou-platform\functions\auth.php:106
+Stack trace:
+#0 C:\xampp\htdocs\koudjou-platform\api\auth\login.php(89): loginUser('tarshi237@gmail...', 'Tarshi237@')
+#1 {main}
+  thrown
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: INSERT INTO users (first_name, last_name, email, password, expertise, role, status) VALUES (?, ?, ?, ?, ?, ?, ?)
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: SELECT id FROM subscription_plans WHERE name = 'Basic'
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: INSERT INTO subscriptions (user_id, plan_id, status, start_date, end_date) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 13:35:38 Europe/Berlin] New user registered: lamngwapreciousnfor@gmail.com from IP: ::1
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 13:35:38 WHERE id = ?
+[04-Mar-2026 13:35:38 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '13:35:38 WHERE id = ?' at line 1
+[04-Mar-2026 13:35:38 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '13:35:38 WHERE id = ?' at line 1
+[04-Mar-2026 13:35:38 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 15:38:47 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 15:38:47 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 15:38:47 WHERE id = ?
+[04-Mar-2026 15:38:47 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '15:38:47 WHERE id = ?' at line 1
+[04-Mar-2026 15:38:47 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '15:38:47 WHERE id = ?' at line 1
+[04-Mar-2026 15:38:47 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 15:38:47 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 2)
+[04-Mar-2026 17:01:26 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:01:27 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:01:27 Europe/Berlin] Failed login attempt for email: admin@koudjou.local from IP: ::1
+[04-Mar-2026 17:02:32 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:02:32 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:02:32 Europe/Berlin] Failed login attempt for email: admin@koudjou.local from IP: ::1
+[04-Mar-2026 17:25:09 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:25:10 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:25:10 Europe/Berlin] Failed login attempt for email: admin@koudjou.local from IP: ::1
+[04-Mar-2026 17:30:23 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:30:23 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 17:30:23 WHERE id = ?
+[04-Mar-2026 17:30:23 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:30:23 WHERE id = ?' at line 1
+[04-Mar-2026 17:30:23 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:30:23 WHERE id = ?' at line 1
+[04-Mar-2026 17:30:23 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:30:23 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[04-Mar-2026 17:30:36 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:30:36 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 17:30:36 WHERE id = ?
+[04-Mar-2026 17:30:36 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:30:36 WHERE id = ?' at line 1
+[04-Mar-2026 17:30:36 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:30:36 WHERE id = ?' at line 1
+[04-Mar-2026 17:30:36 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:30:36 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[04-Mar-2026 17:31:39 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:31:39 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 17:31:39 WHERE id = ?
+[04-Mar-2026 17:31:39 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:31:39 WHERE id = ?' at line 1
+[04-Mar-2026 17:31:39 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:31:39 WHERE id = ?' at line 1
+[04-Mar-2026 17:31:39 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:31:39 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[04-Mar-2026 17:36:33 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:36:34 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 17:36:34 WHERE id = ?
+[04-Mar-2026 17:36:34 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:36:34 WHERE id = ?' at line 1
+[04-Mar-2026 17:36:34 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:36:34 WHERE id = ?' at line 1
+[04-Mar-2026 17:36:34 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:36:34 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[04-Mar-2026 17:36:52 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 17:36:52 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 17:36:52 WHERE id = ?
+[04-Mar-2026 17:36:52 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:36:52 WHERE id = ?' at line 1
+[04-Mar-2026 17:36:52 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:36:52 WHERE id = ?' at line 1
+[04-Mar-2026 17:36:52 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 17:36:52 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[04-Mar-2026 21:24:17 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 21:24:19 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 21:24:19 WHERE id = ?
+[04-Mar-2026 21:24:19 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '21:24:19 WHERE id = ?' at line 1
+[04-Mar-2026 21:24:19 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '21:24:19 WHERE id = ?' at line 1
+[04-Mar-2026 21:24:19 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 21:24:19 Europe/Berlin] Successful login for user: john@example.com (ID: 2)
+[04-Mar-2026 21:28:22 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 21:28:23 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 21:28:23 WHERE id = ?
+[04-Mar-2026 21:28:23 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '21:28:23 WHERE id = ?' at line 1
+[04-Mar-2026 21:28:23 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '21:28:23 WHERE id = ?' at line 1
+[04-Mar-2026 21:28:23 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 21:28:23 Europe/Berlin] Successful login for user: robert@example.com (ID: 4)
+[04-Mar-2026 22:32:40 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 22:32:40 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 22:32:40 Europe/Berlin] Failed login attempt for email: admin@koudjou.com from IP: ::1
+[04-Mar-2026 22:32:49 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[04-Mar-2026 22:32:51 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-04 22:32:51 WHERE id = ?
+[04-Mar-2026 22:32:51 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '22:32:51 WHERE id = ?' at line 1
+[04-Mar-2026 22:32:51 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '22:32:51 WHERE id = ?' at line 1
+[04-Mar-2026 22:32:51 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[04-Mar-2026 22:32:51 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[05-Mar-2026 06:01:31 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[05-Mar-2026 06:01:32 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-05 06:01:32 WHERE id = ?
+[05-Mar-2026 06:01:32 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '06:01:32 WHERE id = ?' at line 1
+[05-Mar-2026 06:01:32 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '06:01:32 WHERE id = ?' at line 1
+[05-Mar-2026 06:01:32 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 06:01:32 Europe/Berlin] Successful login for user: john@example.com (ID: 2)
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: INSERT INTO users (first_name, last_name, email, password, expertise, role, status) VALUES (?, ?, ?, ?, ?, ?, ?)
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: SELECT id FROM subscription_plans WHERE name = 'Basic'
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: INSERT INTO subscriptions (user_id, plan_id, status, start_date, end_date) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 06:50:22 Europe/Berlin] New user registered: testuser1772689822@example.com (ID: 6) with role: user from IP: ::1
+[05-Mar-2026 06:50:22 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[05-Mar-2026 06:50:23 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-05 06:50:23 WHERE id = ?
+[05-Mar-2026 06:50:23 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '06:50:23 WHERE id = ?' at line 1
+[05-Mar-2026 06:50:23 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '06:50:23 WHERE id = ?' at line 1
+[05-Mar-2026 06:50:23 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 09:12:08 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[05-Mar-2026 09:12:08 Europe/Berlin] Executing SQL: SELECT id FROM users WHERE email = ?
+[05-Mar-2026 09:12:09 Europe/Berlin] Executing SQL: INSERT INTO users (first_name, last_name, email, password, expertise, role, status) VALUES (?, ?, ?, ?, ?, ?, ?)
+[05-Mar-2026 09:12:09 Europe/Berlin] Executing SQL: SELECT id FROM subscription_plans WHERE name = 'Basic'
+[05-Mar-2026 09:12:09 Europe/Berlin] Executing SQL: INSERT INTO subscriptions (user_id, plan_id, status, start_date, end_date) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 09:12:09 Europe/Berlin] New user registered: koudjouwillys199@gmail.com (ID: 7) with role: user from IP: ::1
+[05-Mar-2026 09:12:09 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[05-Mar-2026 09:12:10 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-05 09:12:10 WHERE id = ?
+[05-Mar-2026 09:12:10 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '09:12:10 WHERE id = ?' at line 1
+[05-Mar-2026 09:12:10 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '09:12:10 WHERE id = ?' at line 1
+[05-Mar-2026 09:12:10 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 16:23:35 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[05-Mar-2026 16:23:36 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-05 16:23:36 WHERE id = ?
+[05-Mar-2026 16:23:36 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '16:23:36 WHERE id = ?' at line 1
+[05-Mar-2026 16:23:36 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '16:23:36 WHERE id = ?' at line 1
+[05-Mar-2026 16:23:36 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 16:23:36 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
+[05-Mar-2026 17:56:56 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[05-Mar-2026 17:56:57 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-05 17:56:57 WHERE id = ?
+[05-Mar-2026 17:56:57 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:56:57 WHERE id = ?' at line 1
+[05-Mar-2026 17:56:57 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '17:56:57 WHERE id = ?' at line 1
+[05-Mar-2026 17:56:57 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[05-Mar-2026 17:56:57 Europe/Berlin] Successful login for user: robert@example.com (ID: 4)
+[06-Mar-2026 14:18:26 Europe/Berlin] Executing SQL: SELECT * FROM users WHERE email = ?
+[06-Mar-2026 14:18:27 Europe/Berlin] Executing SQL: UPDATE users SET last_login = 2026-03-06 14:18:27 WHERE id = ?
+[06-Mar-2026 14:18:27 Europe/Berlin] Database Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '14:18:27 WHERE id = ?' at line 1
+[06-Mar-2026 14:18:27 Europe/Berlin] executeStatement Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '14:18:27 WHERE id = ?' at line 1
+[06-Mar-2026 14:18:27 Europe/Berlin] Executing SQL: INSERT INTO audit_logs (user_id, action, description, ip_address, user_agent) VALUES (?, ?, ?, ?, ?)
+[06-Mar-2026 14:18:27 Europe/Berlin] Successful login for user: admin@koudjou.local (ID: 1)
