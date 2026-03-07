@@ -87,7 +87,12 @@ function executeQuery($sql, $params = [], $types = '') {
                     else $types .= 's';
                 }
             }
-            $stmt->bind_param($types, ...$params);
+            // Create references for bind_param (required by bind_param signature)
+            $refs = [];
+            foreach ($params as $key => &$param) {
+                $refs[$key] = &$param;
+            }
+            $stmt->bind_param($types, ...$refs);
         }
         
         $stmt->execute();

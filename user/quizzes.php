@@ -13,10 +13,19 @@ require_once __DIR__ . '/../config/translations.php';
 
 $user_id = $_SESSION['user_id'];
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$category_filter = $_GET['category'] ?? '';
+$search = $_GET['search'] ?? '';
 $limit = 12;
 $offset = ($page - 1) * $limit;
 
-// Get user quizzes
+// Get available categories
+$categories = getRows(
+    "SELECT DISTINCT category FROM quizzes WHERE status = 'published' AND deleted_at IS NULL AND category IS NOT NULL ORDER BY category",
+    [],
+    ''
+);
+
+// Get user quizzes (created by this user)
 $user_quizzes = getRows(
     "SELECT q.*, COUNT(DISTINCT qa.id) as total_attempts
      FROM quizzes q
@@ -29,25 +38,68 @@ $user_quizzes = getRows(
     'iiii'
 );
 
-// Get quizzes count
+// Get user quizzes count
 $quizzes_count = getRow(
     "SELECT COUNT(*) as count FROM quizzes WHERE user_id = ? AND deleted_at IS NULL",
     [$user_id],
     'i'
 )['count'] ?? 0;
 
-// Get available quizzes to take
+// Build query for available quizzes with filters
+// Show ALL quizzes since users cannot create any (all created by admin)
+$where = "WHERE q.status = 'published' AND q.deleted_at IS NULL";
+$params = [];
+$types = '';
+
+if (!empty($category_filter)) {
+    $where .= " AND q.category = ?";
+    $params[] = $category_filter;
+    $types .= 's';
+}
+
+if (!empty($search)) {
+    $where .= " AND (q.title LIKE ? OR q.description LIKE ?)";
+    $search_term = "%{$search}%";
+    $params[] = $search_term;
+    $params[] = $search_term;
+    $types .= 'ss';
+}
+
+// Store filter params before adding pagination
+$filter_params = $params;
+$filter_types = $types;
+
+// Add pagination params
+$paginated_params = $filter_params;
+$paginated_params[] = $limit;
+$paginated_params[] = $offset;
+$paginated_types = $filter_types . 'ii';
+
 $available_quizzes = getRows(
-    "SELECT * FROM quizzes WHERE user_id != ? AND status = 'published' LIMIT 12",
-    [$user_id],
-    'i'
+    "SELECT q.*, u.first_name, u.last_name, 
+            (SELECT COUNT(*) FROM quiz_questions WHERE quiz_id = q.id) as total_questions,
+            COUNT(DISTINCT qa.id) as attempt_count,
+            COUNT(DISTINCT CASE WHEN qa.user_id = ? AND qa.completed_at IS NOT NULL THEN qa.id END) as user_completed
+     FROM quizzes q
+     LEFT JOIN users u ON q.user_id = u.id
+     LEFT JOIN quiz_attempts qa ON q.id = qa.quiz_id
+     {$where}
+     GROUP BY q.id
+     ORDER BY q.created_at DESC
+     LIMIT ? OFFSET ?",
+    array_merge([$user_id], $paginated_params),
+    'i' . $paginated_types
 );
+
+// Get available quizzes count (without pagination)
+$available_count_query = "SELECT COUNT(DISTINCT q.id) as count FROM quizzes q " . $where;
+$available_count = getRow($available_count_query, $filter_params, $filter_types)['count'] ?? 0;
 
 $page_title = __('quizzes');
 $active_menu = 'quizzes';
 
 function render_page_content() {
-    global $user_id, $user_quizzes, $quizzes_count, $available_quizzes, $limit, $page;
+    global $user_id, $user_quizzes, $quizzes_count, $available_quizzes, $limit, $page, $search, $category_filter, $categories, $available_count;
 ?>
 
     <style>
@@ -400,7 +452,8 @@ function render_page_content() {
             <h1><i class="fas fa-graduation-cap"></i> <?php echo __('quizzes'); ?></h1>
             <p><?php echo __('test_your_knowledge'); ?></p>
             <div class="quizzes-actions">
-                <a href="javascript:createQuiz()" class="btn btn-primary">
+                <!-- Create button hidden but functionality maintained -->
+                <a href="javascript:createQuiz()" class="btn btn-primary" style="display: none;">
                     <i class="fas fa-plus"></i> <?php echo __('create_quiz'); ?>
                 </a>
                 <a href="#available" class="btn btn-outline">
@@ -410,12 +463,13 @@ function render_page_content() {
         </div>
     </div>
 
-    <div class="section-header">
+    <!-- My Quizzes section hidden - users cannot create quizzes -->
+    <div class="section-header" style="display: none;">
         <h2><?php echo __('my_quizzes'); ?> (<?php echo $quizzes_count; ?>)</h2>
         <p><?php echo __('quizzes_you_created'); ?></p>
     </div>
 
-    <?php if (!empty($user_quizzes)): ?>
+    <?php if (!empty($user_quizzes) && false): ?>
         <div class="quiz-grid">
             <?php foreach ($user_quizzes as $quiz): ?>
                 <div class="quiz-card">
@@ -463,7 +517,8 @@ function render_page_content() {
             </div>
         <?php endif; ?>
     <?php else: ?>
-        <div class="empty-state">
+        <!-- Empty state hidden - users cannot create quizzes -->
+        <div class="empty-state" style="display: none;">
             <i class="fas fa-graduation-cap"></i>
             <h3><?php echo __('no_quizzes'); ?></h3>
             <p><?php echo __('create_first_quiz'); ?></p>
@@ -473,11 +528,28 @@ function render_page_content() {
         </div>
     <?php endif; ?>
 
-    <hr style="margin: 4rem 0; border: none; border-top: 1px solid var(--border);">
-
     <div id="available" class="section-header">
-        <h2><?php echo __('available_quizzes'); ?></h2>
-        <p><?php echo __('take_quiz_from_community'); ?></p>
+        <h2><?php echo __('available_quizzes'); ?> (<?php echo $available_count; ?>)</h2>
+        <p>Choose and take a quiz to test your knowledge - 20 categories, 400+ questions</p>
+    </div>
+
+    <!-- Filters -->
+    <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <input type="text" id="search-quiz" placeholder="Search quizzes..." value="<?php echo htmlspecialchars($search); ?>" 
+               style="padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); flex: 1; min-width: 200px; background: white; color: var(--text-dark);">
+        
+        <select id="category-filter" onchange="filterQuizzes(this.value)" style="padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: white; color: var(--text-dark); cursor: pointer;">
+            <option value="">📚 All Categories</option>
+            <?php foreach ($categories as $cat): ?>
+                <option value="<?php echo htmlspecialchars($cat['category']); ?>" <?php echo $category_filter === $cat['category'] ? 'selected' : ''; ?>>
+                    📖 <?php echo htmlspecialchars($cat['category']); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+
+        <button onclick="searchQuizzes()" style="padding: 0.75rem 1.5rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">
+            <i class="fas fa-search"></i> Search
+        </button>
     </div>
 
     <?php if (!empty($available_quizzes)): ?>
@@ -485,38 +557,109 @@ function render_page_content() {
             <?php foreach ($available_quizzes as $quiz): ?>
                 <div class="quiz-card">
                     <div class="quiz-header">
-                        <div class="quiz-icon">
-                            <i class="fas fa-pencil-alt"></i>
+                        <div style="position: relative; z-index: 1;">
+                            <div class="quiz-icon">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <h3 class="quiz-title"><?php echo htmlspecialchars($quiz['title']); ?></h3>
+                            <p class="quiz-description"><?php echo htmlspecialchars(substr($quiz['description'], 0, 60)); ?>...</p>
                         </div>
-                        <h3 class="quiz-title"><?php echo htmlspecialchars($quiz['title']); ?></h3>
-                        <p class="quiz-description"><?php echo htmlspecialchars(substr($quiz['description'], 0, 60)); ?>...</p>
                     </div>
                     <div class="quiz-body">
-                        <span class="quiz-difficulty <?php echo strtolower($quiz['difficulty']); ?>">
-                            <?php echo ucfirst($quiz['difficulty']); ?>
-                        </span>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                            <span class="quiz-difficulty <?php echo strtolower($quiz['difficulty']); ?>">
+                                <?php echo ucfirst($quiz['difficulty']); ?>
+                            </span>
+                            <?php if (!empty($quiz['is_ai_generated'])): ?>
+                                <span style="display: inline-block; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; background: rgba(99, 102, 241, 0.2); color: #6366f1;">
+                                    <i class="fas fa-robot"></i> AI Generated
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                        
+                        <?php if (!empty($quiz['category'])): ?>
+                            <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.75rem;">
+                                <i class="fas fa-tag"></i> <?php echo htmlspecialchars($quiz['category']); ?>
+                            </div>
+                        <?php endif; ?>
+                        
+                        <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1.25rem;">
+                            👤 <?php echo htmlspecialchars($quiz['first_name'] . ' ' . $quiz['last_name']); ?>
+                        </div>
+                        
                         <div class="quiz-stats">
                             <div class="quiz-stat">
-                                <div class="quiz-stat-value"><?php echo $quiz['question_count'] ?? 0; ?></div>
-                                <div class="quiz-stat-label"><?php echo __('questions'); ?></div>
+                                <div class="quiz-stat-value"><?php echo $quiz['total_questions'] ?? 0; ?></div>
+                                <div class="quiz-stat-label">Questions</div>
                             </div>
                             <div class="quiz-stat">
-                                <div class="quiz-stat-value"><?php echo $quiz['time_limit'] ?? 0; ?></div>
-                                <div class="quiz-stat-label"><?php echo __('minutes'); ?></div>
+                                <div class="quiz-stat-value"><?php echo $quiz['duration'] ?? 0; ?></div>
+                                <div class="quiz-stat-label">Min</div>
                             </div>
                         </div>
+
+                        <?php if ($quiz['attempt_count'] > 0): ?>
+                            <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem; padding: 0.5rem; background: rgba(107,71,181,0.1); border-radius: 8px;">
+                                📊 <strong><?php echo $quiz['attempt_count']; ?></strong> people took this quiz
+                            </div>
+                        <?php endif; ?>
+                        
+                        <?php if ($quiz['user_completed']): ?>
+                            <div style="background: rgba(56, 161, 105, 0.1); padding: 0.75rem; border-radius: 8px; margin-bottom: 1rem; text-align: center; color: var(--success); font-weight: 600; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle"></i> You Completed This
+                            </div>
+                        <?php endif; ?>
+                        
                         <div class="quiz-footer">
-                            <button class="btn-take" onclick="takeQuiz(<?php echo $quiz['id']; ?>)">
-                                <i class="fas fa-play"></i> <?php echo __('start_quiz'); ?>
+                            <button class="btn-take" onclick="startQuiz(<?php echo $quiz['id']; ?>)" style="flex: 1;">
+                                <i class="fas fa-play"></i> <?php echo $quiz['user_completed'] ? 'Retake' : 'Start'; ?>
                             </button>
                         </div>
                     </div>
                 </div>
             <?php endforeach; ?>
         </div>
+
+        <?php if ($available_count > 12): ?>
+            <div class="pagination">
+                <?php for ($i = 1; $i <= ceil($available_count / 12); $i++): ?>
+                    <a href="?page=<?php echo $i; ?><?php echo !empty($category_filter) ? '&category=' . urlencode($category_filter) : ''; ?><?php echo !empty($search) ? '&search=' . urlencode($search) : ''; ?>" 
+                       class="page-link <?php echo $page === $i ? 'active' : ''; ?>">
+                        <?php echo $i; ?>
+                    </a>
+                <?php endfor; ?>
+            </div>
+        <?php endif; ?>
+    <?php else: ?>
+        <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>No quizzes found</h3>
+            <p>Try adjusting your filters or search term</p>
+        </div>
     <?php endif; ?>
 
     <script>
+        function filterQuizzes(category) {
+            const searchTerm = document.getElementById('search-quiz').value;
+            let url = '?page=1';
+            if (category) url += '&category=' + encodeURIComponent(category);
+            if (searchTerm) url += '&search=' + encodeURIComponent(searchTerm);
+            window.location.href = url;
+        }
+
+        function searchQuizzes() {
+            const searchTerm = document.getElementById('search-quiz').value;
+            const category = document.querySelector('select').value;
+            let url = '?page=1';
+            if (category) url += '&category=' + encodeURIComponent(category);
+            if (searchTerm) url += '&search=' + encodeURIComponent(searchTerm);
+            window.location.href = url;
+        }
+
+        function startQuiz(id) {
+            window.location.href = 'quiz-taker.php?id=' + id;
+        }
+
         function createQuiz() {
             alert('Create quiz');
         }
@@ -531,9 +674,15 @@ function render_page_content() {
             }
         }
 
-        function takeQuiz(id) {
-            startQuiz(id);
-        }
+        // Allow Enter key for search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-quiz');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') searchQuizzes();
+                });
+            }
+        });
     </script>
     <script src="../assets/js/quizzes.js"></script>
 

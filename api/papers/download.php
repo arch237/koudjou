@@ -1,77 +1,71 @@
 <?php
-/**
- * Download Paper File
- */
-
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
-    exit;
+    header('Location: ../../auth/login.php');
+    exit();
 }
 
 require_once __DIR__ . '/../../config/database.php';
 
-$paper_id = intval($_GET['id'] ?? 0);
+$paper_id = $_GET['id'] ?? 0;
 
 if (!$paper_id) {
-    http_response_code(400);
-    echo 'Paper ID is required';
-    exit;
+    die('Invalid paper ID');
 }
 
 try {
-    // Get paper details
+    // Get paper info
     $paper = getRow(
-        "SELECT p.*, u.first_name, u.last_name FROM papers p 
-         LEFT JOIN users u ON p.user_id = u.id
-         WHERE p.id = ? AND p.status = 'published' AND p.visibility = 'public' AND p.deleted_at IS NULL",
+        "SELECT * FROM papers WHERE id = ? AND deleted_at IS NULL",
         [$paper_id],
-        ''
+        'i'
     );
-
-    if (!$paper || empty($paper['file_path'])) {
-        http_response_code(404);
-        echo 'Paper file not found';
-        exit;
+    
+    if (!$paper) {
+        die('Paper not found');
     }
-
-    $file_path = __DIR__ . '/../../' . $paper['file_path'];
-
-    // Verify file exists and is readable
-    if (!file_exists($file_path) || !is_readable($file_path)) {
-        http_response_code(404);
-        echo 'File not found on server';
-        exit;
+    
+    // Record download in background (don't wait for it)
+    register_shutdown_function(function() use ($paper_id) {
+        require_once __DIR__ . '/../../config/database.php';
+        executeQuery(
+            "UPDATE papers SET downloads = COALESCE(downloads, 0) + 1 WHERE id = ?",
+            [$paper_id],
+            'i'
+        );
+        
+        executeQuery(
+            "INSERT INTO user_history (user_id, item_id, action, created_at) VALUES (?, ?, 'download_paper', NOW())",
+            [$_SESSION['user_id'], $paper_id],
+            'ii'
+        );
+    });
+    
+    // Get file path
+    $file_path = __DIR__ . '/../../uploads/papers/' . $paper['file_path'];
+    
+    if (!file_exists($file_path)) {
+        die('File not found');
     }
-
-    // Get file size
-    $file_size = filesize($file_path);
-    $file_name = basename($file_path);
-
-    // Update view count
-    updateData('papers', 
-        ['views' => $paper['views'] + 1], 
-        'id = ?', 
-        [$paper_id]
-    );
-
+    
     // Set headers for download
+    header('Content-Description: File Transfer');
     header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . basename($paper['title']) . '_' . pathinfo($file_path, PATHINFO_EXTENSION) . '"');
-    header('Content-Length: ' . $file_size);
-    header('Cache-Control: no-cache, must-revalidate');
-    header('Pragma: no-cache');
-    header('Expires: 0');
-
-    // Read and output file
+    header('Content-Disposition: attachment; filename="' . basename($paper['title'] . '.pdf') . '"');
+    header('Content-Length: ' . filesize($file_path));
+    header('Cache-Control: must-revalidate');
+    header('Pragma: public');
+    
+    // Clear output buffer
+    ob_clean();
+    flush();
+    
+    // Read file
     readfile($file_path);
-    exit;
-
+    exit();
+    
 } catch (Exception $e) {
-    http_response_code(500);
-    echo 'Error: ' . $e->getMessage();
-    exit;
+    die('Error downloading file: ' . $e->getMessage());
 }
 ?>

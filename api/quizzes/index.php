@@ -161,6 +161,67 @@ function formatTimeRemaining($seconds) {
     return $hours . ' hr ' . $remainingMinutes . ' min';
 }
 
+// Handle get_questions action BEFORE authentication checks
+if ($_GET['action'] ?? '' === 'get_questions') {
+    $quiz_id = intval($_GET['quiz_id'] ?? 0);
+    
+    if (!$quiz_id) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Quiz ID is required']);
+        exit;
+    }
+    
+    // Verify user is logged in
+    if (!isset($_SESSION['user_id'])) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'You must be logged in']);
+        exit;
+    }
+    
+    // Verify user is admin (checking session directly)
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => 'You must be an admin to view quiz questions']);
+        exit;
+    }
+    
+    // Get questions with options
+    $questions = getRows(
+        "SELECT qq.id, qq.question_text, qq.question_type, qq.points, qq.order_num
+         FROM quiz_questions qq 
+         WHERE qq.quiz_id = ?
+         ORDER BY qq.order_num ASC",
+        [$quiz_id],
+        'i'
+    );
+    
+    if ($questions === null || $questions === false) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Failed to retrieve questions']);
+        exit;
+    }
+    
+    $questionsWithOptions = [];
+    foreach ($questions as $question) {
+        $options = getRows(
+            "SELECT id, option_text, is_correct FROM quiz_options WHERE question_id = ? ORDER BY order_num",
+            [$question['id']],
+            'i'
+        );
+        
+        if ($options === null || $options === false) {
+            $options = [];
+        }
+        
+        $question['options'] = $options;
+        $questionsWithOptions[] = $question;
+    }
+    
+    http_response_code(200);
+    echo json_encode(['success' => true, 'questions' => $questionsWithOptions]);
+    exit;
+}
+
 try {
     // Check authentication
     if (!isset($_SESSION['user_id'])) {
@@ -468,173 +529,5 @@ try {
     error_log("General error in quizzes API: " . $e->getMessage());
     sendResponse(500, false, 'An unexpected error occurred. Please try again later.');
 }
-
-/**
- * Check if user is admin
- * 
- * @param int $userId User ID
- * @return bool True if admin
- */
-function isAdmin($userId) {
-    global $pdo;
-    
-    $stmt = $pdo->prepare("SELECT role FROM users WHERE id = ?");
-    $stmt->execute([$userId]);
-    $user = $stmt->fetch();
-    
-    return $user && $user['role'] === 'admin';
-}
-
-/**
- * Check if user has taken quiz
- * 
- * @param int $quizId Quiz ID
- * @param int $userId User ID
- * @return bool True if taken
- */
-function hasUserTakenQuiz($quizId, $userId) {
-    global $pdo;
-    
-    $stmt = $pdo->prepare("SELECT 1 FROM quiz_attempts WHERE quiz_id = ? AND user_id = ? AND completed_at IS NOT NULL");
-    $stmt->execute([$quizId, $userId]);
-    return $stmt->fetch() !== false;
-}
-
-/**
- * Check if user can take quiz
- * 
- * @param int $quizId Quiz ID
- * @param int $userId User ID
- * @return bool True if can take
- */
-function canUserTakeQuiz($quizId, $userId) {
-    global $pdo;
-    
-    // Check if user has exceeded max attempts
-    $stmt = $pdo->prepare("
-        SELECT COUNT(*) as attempts, 
-               MAX(completed_at) as last_attempt 
-        FROM quiz_attempts 
-        WHERE quiz_id = ? AND user_id = ?
-    ");
-    $stmt->execute([$quizId, $userId]);
-    $data = $stmt->fetch();
-    
-    // Get quiz max attempts setting (default 3)
-    $stmt = $pdo->prepare("SELECT max_attempts FROM quizzes WHERE id = ?");
-    $stmt->execute([$quizId]);
-    $quiz = $stmt->fetch();
-    
-    $maxAttempts = $quiz['max_attempts'] ?? 3;
-    
-    return $data['attempts'] < $maxAttempts;
-}
-
-/**
- * Get user's quiz attempts
- * 
- * @param int $quizId Quiz ID
- * @param int $userId User ID
- * @return array Attempts
- */
-function getUserQuizAttempts($quizId, $userId) {
-    global $pdo;
-    
-    $stmt = $pdo->prepare("
-        SELECT id, score, passed, completed_at 
-        FROM quiz_attempts 
-        WHERE quiz_id = ? AND user_id = ? 
-        ORDER BY completed_at DESC
-    ");
-    $stmt->execute([$quizId, $userId]);
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-
-/**
- * Get quiz statistics
- * 
- * @param int $quizId Quiz ID
- * @return array Stats
- */
-function getQuizStats($quizId) {
-    global $pdo;
-    
-    $stats = [
-        'total_attempts' => 0,
-        'average_score' => 0,
-        'pass_rate' => 0
-    ];
-    
-    $stmt = $pdo->prepare("
-        SELECT COUNT(*) as attempts,
-               AVG(score) as avg_score,
-               SUM(CASE WHEN passed = 1 THEN 1 ELSE 0 END) as passed_count
-        FROM quiz_attempts 
-        WHERE quiz_id = ?
-    ");
-    $stmt->execute([$quizId]);
-    $data = $stmt->fetch();
-    
-    if ($data && $data['attempts'] > 0) {
-        $stats['total_attempts'] = $data['attempts'];
-        $stats['average_score'] = round($data['avg_score'], 1);
-        $stats['pass_rate'] = round(($data['passed_count'] / $data['attempts']) * 100, 1);
-    }
-    
-    return $stats;
-}
-
-/**
- * Format time elapsed
- * 
- * @param string $datetime Timestamp
- * @return string Formatted time
- */
-function time_elapsed_string($datetime) {
-    $now = new DateTime;
-    $ago = new DateTime($datetime);
-    $diff = $now->diff($ago);
-    
-    if ($diff->y > 0) return $diff->y . ' year' . ($diff->y > 1 ? 's' : '') . ' ago';
-    if ($diff->m > 0) return $diff->m . ' month' . ($diff->m > 1 ? 's' : '') . ' ago';
-    if ($diff->d > 0) return $diff->d . ' day' . ($diff->d > 1 ? 's' : '') . ' ago';
-    if ($diff->h > 0) return $diff->h . ' hour' . ($diff->h > 1 ? 's' : '') . ' ago';
-    if ($diff->i > 0) return $diff->i . ' minute' . ($diff->i > 1 ? 's' : '') . ' ago';
-    return 'just now';
-}
-
-// Handle get_questions action
-if ($_GET['action'] ?? '' === 'get_questions') {
-    $quiz_id = intval($_GET['quiz_id'] ?? 0);
-    
-    if (!$quiz_id) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'Quiz ID is required']);
-        exit;
-    }
-    
-    // Get questions with options
-    $questions = getRows(
-        "SELECT qq.id, qq.question_text, qq.question_type, qq.points 
-         FROM quiz_questions qq 
-         WHERE qq.quiz_id = ?
-         ORDER BY qq.order_num ASC",
-        [$quiz_id],
-        ''
-    );
-    
-    $questionsWithOptions = [];
-    foreach ($questions as $question) {
-        $options = getRows(
-            "SELECT id, option_text, is_correct FROM quiz_options WHERE question_id = ? ORDER BY order_num",
-            [$question['id']],
-            ''
-        );
-        $question['options'] = $options;
-        $questionsWithOptions[] = $question;
-    }
-    
-    echo json_encode(['success' => true, 'questions' => $questionsWithOptions]);
-    exit;
-}
 ?>
+

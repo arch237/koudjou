@@ -1,0 +1,41 @@
+# Environment Variables
+.env
+.env.local
+.env.*.php
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies (if using composer)
+vendor/
+composer.lock
+
+# Logs
+logs/
+*.log
+
+# Cache & Temp
+cache/
+tmp/
+temp/
+
+# Uploads (user content)
+uploads/
+assets/images/uploads/
+
+# Database
+*.db
+*.sqlite
+
+# Node modules (if using npm)
+node_modules/
+package-lock.json
+
+# OS
+Thumbs.db
+.DS_Store

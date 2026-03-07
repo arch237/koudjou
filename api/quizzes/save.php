@@ -133,25 +133,40 @@ $passing_score = intval($_POST['passing_score'] ?? 70);
 $is_public = isset($_POST['is_public']) ? 1 : 0;
 $status = $_POST['status'] ?? 'draft';
 
-if (empty($title)) {
+// Allow empty title only for status-only updates
+if (!$id && empty($title)) {
     echo json_encode(['success' => false, 'message' => 'Quiz title is required']);
     exit();
 }
 
 try {
     if ($id) {
-        // Update existing quiz
-        $updateData = [
-            'title' => $title,
-            'description' => $description,
-            'category' => $category,
-            'difficulty' => $difficulty,
-            'duration' => $duration,
-            'passing_score' => $passing_score,
-            'is_public' => $is_public,
-            'status' => $status,
-            'updated_at' => date('Y-m-d H:i:s')
-        ];
+        // Handle status-only updates (e.g., publishing a quiz)
+        if (empty($title) && !empty($status)) {
+            $updateData = [
+                'status' => $status,
+                'updated_at' => date('Y-m-d H:i:s')
+            ];
+        } else {
+            // Full update - require title
+            if (empty($title)) {
+                echo json_encode(['success' => false, 'message' => 'Quiz title is required']);
+                exit();
+            }
+
+            // Update existing quiz
+            $updateData = [
+                'title' => $title,
+                'description' => $description,
+                'category' => $category,
+                'difficulty' => $difficulty,
+                'duration' => $duration,
+                'passing_score' => $passing_score,
+                'is_public' => $is_public,
+                'status' => $status,
+                'updated_at' => date('Y-m-d H:i:s')
+            ];
+        }
         
         $result = updateData('quizzes', $updateData, 'id = ?', [$id]);
         
@@ -161,6 +176,12 @@ try {
             echo json_encode(['success' => false, 'message' => 'Failed to update quiz']);
         }
     } else {
+        // Create new quiz - require title
+        if (empty($title)) {
+            echo json_encode(['success' => false, 'message' => 'Quiz title is required']);
+            exit();
+        }
+
         // Create new quiz
         $quizData = [
             'user_id' => $_SESSION['user_id'],
