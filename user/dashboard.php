@@ -1088,7 +1088,6 @@ function render_page_content() {
                             </div>
                             <a href="quiz-taker.php?id=<?php echo $attempt['quiz_id']; ?>" class="btn btn-primary btn-sm">
                                 <i class="fas fa-play"></i> Resume Quiz
-                                Intermediate
                             </a>
                         </div>
                     <?php endforeach; ?>
